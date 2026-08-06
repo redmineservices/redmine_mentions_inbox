@@ -59,7 +59,12 @@ module RedmineMentionsInbox
       end
 
       def redmine_mentions_inbox_source_version
-        is_a?(Journal) ? (updated_on || created_on).to_i : lock_version.to_i
+        if is_a?(Journal)
+          timestamp = respond_to?(:updated_on) ? updated_on : created_on
+          timestamp.to_i
+        else
+          lock_version.to_i
+        end
       end
     end
   end
