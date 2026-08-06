@@ -1,0 +1,13 @@
+en:
+  label_mentions_inbox: Mentions
+  label_mentions_inbox_unread: Unread
+  label_mentions_inbox_empty: No mentions found
+  label_mentions_inbox_comment: Comment
+  label_mentions_inbox_description: Issue description
+  label_mentions_inbox_retention_days: Retention period (days)
+  text_mentions_inbox_title: "%{author} mentioned you in issue %{issue}"
+  text_mentions_inbox_retention_days: Notifications older than this period can be removed with the cleanup task.
+  button_mentions_inbox_read_all: Mark all as read
+  button_mentions_inbox_mark_read: Mark as read
+  button_mentions_inbox_mark_unread: Mark as unread
+  notice_mentions_inbox_all_read: All mentions were marked as read.

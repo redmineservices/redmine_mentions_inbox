@@ -1,0 +1,62 @@
+.mentions-inbox-filters {
+  align-items: center;
+  background: var(--content-background-color, #f6f6f6);
+  border: 1px solid var(--border-color, #ddd);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+}
+
+.mentions-inbox-list {
+  border-top: 1px solid var(--border-color, #ddd);
+}
+
+.mention-notification {
+  align-items: flex-start;
+  border-bottom: 1px solid var(--border-color, #ddd);
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  padding: 0.9rem 0.6rem;
+}
+
+.mention-notification--unread {
+  background: var(--highlight-background-color, #ffffdd);
+  border-left: 3px solid var(--primary-color, #169);
+}
+
+.mention-notification__title,
+.mention-notification__meta,
+.mention-notification__excerpt {
+  margin: 0 0 0.35rem;
+}
+
+.mention-notification__title {
+  font-weight: 600;
+}
+
+.mention-notification__meta {
+  color: var(--muted-color, #777);
+  font-size: 0.9em;
+}
+
+.mention-notification__excerpt {
+  overflow-wrap: anywhere;
+}
+
+.mention-notification__actions form,
+.contextual form {
+  display: inline-block;
+}
+
+@media screen and (max-width: 899px) {
+  .mention-notification {
+    grid-template-columns: 32px minmax(0, 1fr);
+  }
+
+  .mention-notification__actions {
+    grid-column: 2;
+  }
+}

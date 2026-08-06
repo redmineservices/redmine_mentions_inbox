@@ -1,0 +1,69 @@
+<div class="contextual">
+  <% if @unread_count.positive? %>
+    <%= button_to l(:button_mentions_inbox_read_all),
+                  read_all_mention_notifications_path,
+                  method: :post,
+                  class: 'icon icon-checked' %>
+  <% end %>
+</div>
+
+<h2><%= l(:label_mentions_inbox) %></h2>
+
+<%= form_tag mention_notifications_path, method: :get, class: 'mentions-inbox-filters' do %>
+  <label for="status"><%= l(:field_status) %></label>
+  <%= select_tag :status,
+                 options_for_select([[l(:label_all), ''], [l(:label_mentions_inbox_unread), 'unread']], params[:status]) %>
+  <label for="project_id"><%= l(:label_project) %></label>
+  <%= select_tag :project_id,
+                 options_from_collection_for_select(@projects, :id, :name, params[:project_id]),
+                 include_blank: l(:label_all) %>
+  <%= submit_tag l(:button_apply), class: 'small' %>
+  <%= link_to l(:button_clear), mention_notifications_path, class: 'icon icon-reload' %>
+<% end %>
+
+<% if @notifications.any? %>
+  <div class="mentions-inbox-list">
+    <% @notifications.each do |notification| %>
+      <article class="<%= mention_notification_css_classes(notification) %>" id="mention-notification-<%= notification.id %>">
+        <div class="mention-notification__avatar"><%= avatar(notification.author, size: 32) %></div>
+        <div class="mention-notification__body">
+          <p class="mention-notification__title">
+            <%= link_to l(:text_mentions_inbox_title,
+                          author: notification.author.name,
+                          issue: "##{notification.issue_id}"),
+                        mention_notification_path(notification) %>
+          </p>
+          <p class="mention-notification__meta">
+            <%= link_to notification.project.name, project_path(notification.project) %>
+            · <%= l(notification.source_label) %>
+            · <%= format_time(notification.created_at) %>
+          </p>
+          <% if notification.source_text.present? %>
+            <p class="mention-notification__excerpt"><%= mention_notification_excerpt(notification) %></p>
+          <% end %>
+        </div>
+        <div class="mention-notification__actions">
+          <% if notification.read? %>
+            <%= button_to l(:button_mentions_inbox_mark_unread),
+                          mention_notification_path(notification, unread: true),
+                          method: :patch,
+                          class: 'small' %>
+          <% else %>
+            <%= button_to l(:button_mentions_inbox_mark_read),
+                          mention_notification_path(notification),
+                          method: :patch,
+                          class: 'small' %>
+          <% end %>
+        </div>
+      </article>
+    <% end %>
+  </div>
+
+  <span class="pagination"><%= pagination_links_full @notification_pages, @notification_count %></span>
+<% else %>
+  <p class="nodata"><%= l(:label_mentions_inbox_empty) %></p>
+<% end %>
+
+<% content_for :header_tags do %>
+  <%= stylesheet_link_tag 'mentions_inbox', plugin: 'redmine_mentions_inbox' %>
+<% end %>

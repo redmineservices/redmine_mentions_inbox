@@ -1,0 +1,13 @@
+es:
+  label_mentions_inbox: Menciones
+  label_mentions_inbox_unread: No leídas
+  label_mentions_inbox_empty: No se encontraron menciones
+  label_mentions_inbox_comment: Comentario
+  label_mentions_inbox_description: Descripción de la petición
+  label_mentions_inbox_retention_days: Periodo de conservación (días)
+  text_mentions_inbox_title: "%{author} te mencionó en la petición %{issue}"
+  text_mentions_inbox_retention_days: Las notificaciones anteriores a este periodo pueden eliminarse con la tarea de limpieza.
+  button_mentions_inbox_read_all: Marcar todas como leídas
+  button_mentions_inbox_mark_read: Marcar como leída
+  button_mentions_inbox_mark_unread: Marcar como no leída
+  notice_mentions_inbox_all_read: Todas las menciones se han marcado como leídas.

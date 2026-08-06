@@ -1,0 +1,75 @@
+h1. Redmine Mentions Inbox
+
+Redmine Mentions Inbox adds a simple internal inbox for the @username mentions already supported by Redmine.
+
+Users get an unread counter in the account menu, a searchable list of their mentions, direct links to the exact issue comment, and controls to mark one or all notifications as read. The plugin checks current issue and private-note permissions before displaying or opening every notification.
+
+It has no external dependencies and does not require Redis, WebSockets or a message broker.
+
+h2. Features
+
+* Inbox for mentions in issue descriptions and comments
+* Unread counter in the account menu
+* Unread and project filters
+* Direct links to the exact comment
+* Mark as read, unread, or mark all as read
+* Protection for private issues and private notes
+* Configurable retention and cleanup task
+* English and Spanish translations
+
+h2. Compatibility
+
+* Redmine 5.0.x
+* Redmine 5.1.x
+* Redmine 6.0.x
+* Redmine 6.1.x
+
+h2. Installation
+
+From your Redmine installation directory:
+
+<pre>
+cd plugins
+git clone https://github.com/redmineservices/redmine_mentions_inbox.git
+cd ..
+bundle exec rake redmine:plugins:migrate RAILS_ENV=production
+</pre>
+
+Restart Redmine after the migration. No role configuration is required. Logged-in users will see the *Mentions* entry in the account menu.
+
+h2. Upgrade
+
+<pre>
+cd plugins/redmine_mentions_inbox
+git pull
+cd ../..
+bundle exec rake redmine:plugins:migrate RAILS_ENV=production
+</pre>
+
+Restart Redmine after upgrading.
+
+h2. Cleanup
+
+The default retention period is 180 days. It can be changed from the plugin configuration page.
+
+<pre>
+bundle exec rake redmine:mentions_inbox:cleanup RAILS_ENV=production
+</pre>
+
+h2. Uninstallation
+
+Back up the database first, then roll back the plugin migration:
+
+<pre>
+bundle exec rake redmine:plugins:migrate NAME=redmine_mentions_inbox VERSION=0 RAILS_ENV=production
+</pre>
+
+Remove the plugin directory and restart Redmine.
+
+h2. Source code
+
+"GitHub":https://github.com/redmineservices/redmine_mentions_inbox
+
+h2. Support
+
+Email: info@redmineservices.com
