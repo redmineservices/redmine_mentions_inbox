@@ -81,3 +81,8 @@ the inbox.
 
 Copyright (C) Redmine Services. Released under the GNU General Public License
 version 2.0.
+
+
+## Redmine Services
+
+[View the screenshot and usage example](https://www.redmineservices.com/en/plugins/mentions-inbox.html). For help with integrating mentions into team routines, [contact Redmine Services](https://www.redmineservices.com/en/plugins/mentions-inbox.html#contact).
